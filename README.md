@@ -2,7 +2,9 @@
 
 **Jeu de cartes coopératif et solo de gestion de gare et de voyageurs**, librement inspiré de *[Bus & Stop](https://saashiandsaashi.com/en/products/bus_and_stop_new_edition)* (Saashi & Saashi).
 
-👉 **Jouer en ligne sur GitHub Pages :** https://kwouffe.github.io/gare-et-quai/
+👉 **Jouer en ligne sur GitHub Pages :** https://kwouffe.github.io/gare-et-quai/  
+🖨️ **Kit Print & Play A4 à imprimer (cartes 63×88 mm, plateaux & jetons) :** https://kwouffe.github.io/gare-et-quai/print.html  
+📖 **Livret de règles complet imprimable (3 pages A4) :** https://kwouffe.github.io/gare-et-quai/rules.html *(ou version Markdown : [`LIVRET_REGLES.md`](./LIVRET_REGLES.md))*
 
 ---
 
@@ -21,19 +23,20 @@ Vous incarnez une équipe de **Chefs de Quai** (2 à 4 joueurs en coopératif, o
 - **4 Rôles asymétriques** : *Régulateur*, *Agent d’Accueil*, *Aiguilleur Express* et *Chef de Bord*.
 - **Actions d’Entraide (`⚡`)** : Transfert d’un voyageur d’un quai à l’autre, renouvellement ciblé du Hall, apaisement d’un Voyageur Mécontent ou intervention sur une crise.
 - **5 Services progressifs** : de *Matinée Calme* (Initiation) à *Gare Centrale : Défi Ultime* (Expert), chacun doté de **3 Jalons progressifs** débloquant des récompenses d’équipe en cours de partie.
-- **14 Cartes Aléas** : 8 **Crises actives** à compte à rebours (Orage sur la Ligne, Avarie de Signalisation, Délégation VIP, Sortie Scolaire, Canicule, Éboulement, Bagage Oublié, Contrôle Renforcé) et 6 **Dilemmes coopératifs** à choix immédiat.
+- **14 Cartes Aléas** : 8 **Crises actives** à piste Sablier (`4→3→2→1→💥`) et 6 **Dilemmes coopératifs** à choix immédiat. En version physique, les aléas sont déclenchés sans aucun compteur grâce aux **9 Cartes « Alerte Aléa »** mélangées par tranches dans la pioche Voyageurs (ou via la piste *Horloge de Gare* en variante).
 
 ---
 
-## Matériel (pour y jouer en vrai jeu de cartes sur table)
+## Matériel Print & Play (format A4 · cartes 63×88 mm)
 
-| Paquet | Quantité | Détail |
+| Paquet / Composant | Quantité | Détail |
 | :--- | :---: | :--- |
-| **Cartes Voyageurs** | 90 | 5 couleurs (Corail, Azur, Sauge, Ambre, Prune) × 4 profils (×4 ex.) + 10 Seniors Flâneurs |
-| **Cartes Trains / Destinations** | 21 | 4 Métropole, 4 Campus, 4 Littoral, 4 Alpin (barème rotatif) + 5 Intercités Express |
-| **Cartes Aléas** | 14 | 8 Crises actives + 6 Dilemmes coopératifs |
-| **Cartes Services & Rôles** | 9 | 5 Services progressifs + 4 Rôles de Chefs de Quai |
-| **Jetons** | 12 | 6 Jetons Entraide ⚡ + 6 marqueurs Mécontents / Compteur |
+| **Cartes Voyageurs** | 90 | 5 couleurs (Corail, Azur, Sauge, Ambre, Prune) × 4 profils (×4 ex.) + 10 Seniors Flâneurs *(repère `3–4J` pour trier facilement le mode 2 quais)* |
+| **Cartes « Alerte Aléa »** | 9 | Même dos que les Voyageurs, mélangées dans la pioche pour déclencher les événements |
+| **Cartes Trains / Destinations** | 21 | 4 Métropole, 4 Campus, 4 Littoral, 4 Alpin + 5 Intercités Express |
+| **Cartes Aléas** | 14 | 8 Crises actives à piste Sablier + 6 Dilemmes coopératifs |
+| **Cartes Services, Rôles & Aides** | 13 | 5 Services progressifs + 4 Rôles asymétriques + 4 Aides de jeu |
+| **Plateaux & Jetons** | 5 + 28 | 1 Plateau Gare Centrale + 4 Plateaux Quais (5×2) + 28 jetons à découper |
 
 ---
 

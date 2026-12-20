@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gare &amp; Quai — Kit Print &amp; Play A4 (Cartes, Plateaux &amp; Jetons)</title>
+  <meta
+    name="description"
+    content="Planches A4 prêtes à imprimer pour jouer à Gare & Quai avec de vraies cartes (63×88 mm), plateaux de gare, quais personnels et jetons."
+  />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/print.css" />
+</head>
+<body class="pnp-body">
+  <header class="pnp-toolbar no-print">
+    <div class="pnp-toolbar-inner">
+      <div class="pnp-brand">
+        <strong>🖨️ Gare &amp; Quai — Kit Print &amp; Play (Format A4 · Cartes 63×88 mm)</strong>
+        <span>Imprimez à 100 % (taille réelle) en A4 Portrait · Découpez le long des pointillés</span>
+      </div>
+      <div class="pnp-controls">
+        <label class="pnp-toggle">
+          <input type="checkbox" id="toggle-ink-saver" />
+          <span>Mode Éco-Encre</span>
+        </label>
+        <button type="button" class="pnp-btn pnp-btn-primary" id="btn-print-pnp">🖨️ Imprimer / PDF</button>
+        <a href="./rules.html" class="pnp-btn">📖 Livret de Règles A4 (3 p.)</a>
+        <a href="./index.html" class="pnp-btn">🚆 Jouer en ligne</a>
+      </div>
+    </div>
+
+    <div class="pnp-filter-bar" id="pnp-filters">
+      <strong style="color:var(--brass-light);">Planches à inclure :</strong>
+      <label><input type="checkbox" data-section="boards" checked /> Plateaux &amp; Jetons (4 p.)</label>
+      <label><input type="checkbox" data-section="passengers" checked /> Voyageurs &amp; Alertes — 99 cartes (11 p.)</label>
+      <label><input type="checkbox" data-section="trains" checked /> Trains / Destinations — 21 cartes (3 p.)</label>
+      <label><input type="checkbox" data-section="events" checked /> Aléas (Crises &amp; Dilemmes) — 14 cartes (2 p.)</label>
+      <label><input type="checkbox" data-section="meta" checked /> Services, Rôles &amp; Aides — 13 cartes (2 p.)</label>
+      <label><input type="checkbox" data-section="backs" /> Dos de cartes recto-verso (3 p. modèles)</label>
+      <span class="pnp-summary-pill" id="pnp-page-count">22 pages A4 sélectionnées</span>
+    </div>
+  </header>
+
+  <main id="pnp-root" class="pnp-pages-wrap">
+    <!-- Généré dynamiquement par js/print.js -->
+  </main>
+
+  <script type="module" src="./js/print.js"></script>
+</body>
+</html>

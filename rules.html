@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gare &amp; Quai — Livret de Règles Complet (Imprimable A4)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/print.css" />
+</head>
+<body class="pnp-body">
+  <header class="pnp-toolbar no-print">
+    <div class="pnp-toolbar-inner">
+      <div class="pnp-brand">
+        <strong>📖 Gare &amp; Quai — Livret de Règles Complet</strong>
+        <span>Mise en page A4 prête à imprimer</span>
+      </div>
+      <div class="pnp-controls">
+        <label class="pnp-toggle">
+          <input type="checkbox" id="toggle-ink-saver" />
+          <span>Mode Éco-Encre (fond blanc)</span>
+        </label>
+        <button type="button" class="pnp-btn pnp-btn-primary" id="btn-print-now">🖨️ Imprimer / Enregistrer en PDF</button>
+        <a href="./print.html" class="pnp-btn">🃏 Planches de Cartes &amp; Plateaux</a>
+        <a href="./index.html" class="pnp-btn">🚆 Jouer en ligne</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pnp-pages-wrap">
+    <!-- PAGE 1 : COUVERTURE, BUT DU JEU, MATÉRIEL & MISE EN PLACE -->
+    <article class="a4-sheet rulebook-page">
+      <div class="rb-cover-banner">
+        <div class="rb-eyebrow">JEU DE CARTES COOPÉRATIF &amp; SOLO · 1 À 4 JOUEURS · 15–25 MIN · 8+</div>
+        <h1>Gare &amp; Quai</h1>
+        <p class="rb-lead">
+          Livret de règles officiel — Jeu de gestion de gare et de voyageurs inspiré de <em>Bus &amp; Stop</em> (Saashi &amp; Saashi),
+          avec objectifs progressifs, rôles asymétriques et événements aléatoires.
+        </p>
+      </div>
+
+      <div class="rb-two-col">
+        <section>
+          <h2>1. But du jeu</h2>
+          <p>
+            Vous incarnez ensemble une équipe de <strong>Chefs de Quai</strong>. Des voyageurs affluent sans cesse dans le
+            <strong>Hall de la Gare</strong> avec des billets de <strong>5 couleurs</strong> (Corail, Azur, Sauge, Ambre, Prune) et
+            <strong>5 profils</strong> (Affaires, Étudiant, Famille, Randonneur et Senior Flâneur).
+          </p>
+          <p>
+            Pour embarquer les voyageurs sur votre quai, vous les prenez <strong>par couleur de billet</strong>. Pour faire partir un train,
+            vous les regroupez <strong>par profil</strong> (ou par couleurs variées dans l’Intercités Express). Plus un train est rempli, plus le score s’envole !
+          </p>
+          <div class="rb-callout">
+            <strong>Condition de victoire :</strong> validez les <strong>3 Jalons progressifs</strong> du Service et atteignez le
+            <strong>Score cible</strong> avant la fin du Dernier Départ, sans dépasser la limite de <strong>Voyageurs Mécontents</strong>.
+          </div>
+
+          <h2>2. Inventaire du matériel</h2>
+          <table class="rb-table">
+            <thead>
+              <tr><th>Composant</th><th>Qté</th><th>Contenu</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Voyageurs</strong></td><td>90</td><td>5 couleurs × 4 profils (×4) + 10 Seniors</td></tr>
+              <tr><td><strong>Alertes Aléa</strong></td><td>9</td><td>Dos identique aux Voyageurs (déclencheurs)</td></tr>
+              <tr><td><strong>Trains</strong></td><td>21</td><td>4×4 destinations + 5 Intercités Express</td></tr>
+              <tr><td><strong>Aléas</strong></td><td>14</td><td>8 Crises actives + 6 Dilemmes coopératifs</td></tr>
+              <tr><td><strong>Services &amp; Rôles</strong></td><td>9</td><td>5 Services progressifs + 4 Rôles</td></tr>
+              <tr><td><strong>Aides de jeu</strong></td><td>4</td><td>Récapitulatif de tour &amp; barèmes</td></tr>
+              <tr><td><strong>Plateaux</strong></td><td>5</td><td>1 Gare Centrale + 4 Quais personnels (5×2)</td></tr>
+              <tr><td><strong>Jetons</strong></td><td>28</td><td>Entraide ⚡, Mécontents, Sabliers ⏱, Score, 🔒</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>3. Mise en place pas à pas</h2>
+          <ol class="rb-steps">
+            <li><strong>Service :</strong> choisissez un Service (1 à 5) et posez sa carte face visible près du <strong>Plateau Gare Centrale</strong>.</li>
+            <li><strong>Quais &amp; Rôles :</strong>
+              <ul>
+                <li><em>Coop (2–4 joueurs) :</em> chaque joueur prend 1 Plateau Quai (5×2), 1 Aide de jeu et 1 Carte Rôle.</li>
+                <li><em>Solo (1 joueur) :</em> prenez <strong>2 Quais</strong> (Quai Nord &amp; Quai Sud) et 2 Rôles (conseillé : Régulateur + Chef de Bord).</li>
+              </ul>
+            </li>
+            <li><strong>Voies de Départ :</strong> disposez les 5 piles de Cartes Trains au-dessus du plateau (à 2 quais, retirez 1 Intercités).</li>
+            <li><strong>Réserve &amp; Marqueurs :</strong> posez les <strong>Jetons Entraide ⚡</strong> indiqués par le Service (`3` en S1, `2` en S2–S5), les marqueurs Score sur `0`, Mécontents sur `0` et Buffet sur `0`.</li>
+            <li><strong>Paquet Aléas :</strong> mélangez les 14 cartes Aléas face cachée (en <em>Service 1</em>, retirez les 4 cartes marquées <code>INTENSE</code>). En S4/S5, posez la crise de départ active avec un Sablier ⏱ sur `4`.</li>
+            <li><strong>Pioche Voyageurs &amp; Alertes :</strong>
+              <ul>
+                <li><em>À 2 quais :</em> retirez 1 copie de chaque couple Couleur×Profil régulier (20 cartes) pour jouer avec 70 Voyageurs. <em>À 3–4 joueurs :</em> gardez les 90 cartes.</li>
+                <li>Mélangez et révélez <strong>5 cartes dans le Hall</strong> (si toutes de la même couleur, remélangez et retirez 5 cartes).</li>
+                <li>Divisez le reste de la pioche en <strong>N paquets égaux</strong> (N = nombre d’Alertes du Service : 5, 6, 7 ou 9), mélangez <strong>1 carte Alerte Aléa</strong> dans chacun, puis empilez-les !</li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="rb-diagram">
+            <div class="rb-diag-title">Disposition recommandée sur la table</div>
+            <div class="rb-diag-row">[ Métropole ] [ Campus ] [ Littoral ] [ Alpin ] [ Intercités ]</div>
+            <div class="rb-diag-row rb-diag-mid">[ Pioche Voyageurs ] ▸ [ PLATEAU GARE CENTRALE : Hall ×5 · Buffet · Crises · Score ] ◂ [ Paquet Aléas ]</div>
+            <div class="rb-diag-row">[ Quai Joueur 1 ] &nbsp; [ Quai Joueur 2 ] &nbsp; [ Quai 3 ] &nbsp; [ Quai 4 ]</div>
+          </div>
+        </section>
+      </div>
+      <footer class="rb-footer"><span>Gare &amp; Quai — Livret de Règles</span><span>Page 1 / 3</span></footer>
+    </article>
+
+    <!-- PAGE 2 : DÉROULEMENT D'UN TOUR & GESTION DES ÉVÉNEMENTS ALÉATOIRES -->
+    <article class="a4-sheet rulebook-page">
+      <div class="rb-page-head">
+        <span>GARE &amp; QUAI · RÈGLES DU JEU</span>
+        <span>TOUR DE JEU &amp; ÉVÉNEMENTS ALÉATOIRES</span>
+      </div>
+
+      <div class="rb-two-col">
+        <section>
+          <h2>4. Déroulement d’un tour</h2>
+          <p>
+            La communication est <strong>entièrement libre</strong>. À votre tour (en Solo, alternez Quai Nord ↔ Quai Sud),
+            effectuez les 3 étapes suivantes :
+          </p>
+
+          <h3>Étape 1 · Actions d’Entraide (Facultatif)</h3>
+          <p>À tout moment de votre tour (hors résolution d’un départ), l’équipe peut dépenser des <strong>Jetons Entraide ⚡</strong> :</p>
+          <ul>
+            <li><strong>Transfert de Quai (-1 ⚡) :</strong> déplacez 1 voyageur d’un quai vers un autre quai ayant de la place.</li>
+            <li><strong>Renouveler le Hall (-1 ⚡) :</strong> défaussez 1 à 3 cartes du Hall et remplacez-les depuis la pioche.</li>
+            <li><strong>Apaiser la Foule (-1 ⚡) :</strong> -1 Mécontent et +1 pt récupéré.</li>
+            <li><strong>Résoudre une Crise (-1 ou -2 ⚡) :</strong> si la Crise affiche un coût ⚡, résolvez-la aussitôt avec sa récompense.</li>
+          </ul>
+          <p class="rb-note"><em>Régulateur :</em> remplacez 1 à 2 cartes du Hall gratuitement si votre jeton Pouvoir est Chargé (se recharge à chaque Jalon !).</p>
+
+          <h3>Étape 2 · 1 Action Principale (Obligatoire)</h3>
+          <div class="rb-action-box">
+            <strong>A. ACCUEILLIR (par Couleur)</strong>
+            <p>
+              Choisissez 1 couleur non verrouillée dans le Hall et prenez <strong>toutes</strong> les cartes de cette couleur.
+              Les <strong>Seniors ☕</strong> filent au Buffet (+1 pt chacun ; tous les 3 Seniors = <strong>+1 ⚡ Entraide</strong>) et ne prennent aucune place !
+              Les autres vont sur votre quai (max 10 places ; 8 si Canicule). Si la place manque, vous ne pouvez pas choisir cette couleur.
+              Recomplétez ensuite le Hall à 5 cartes (4 si Avarie).
+            </p>
+          </div>
+
+          <div class="rb-action-box">
+            <strong>B. EXPÉDIER UN TRAIN (par Profil ou Express)</strong>
+            <p>
+              Choisissez une voie disponible : <strong>2+ voyageurs d’un même profil</strong> (tous ceux de votre quai embarquent) OU
+              <strong>3 à 5 voyageurs de couleurs toutes différentes</strong> pour l’Intercités Express.
+              Glissez les voyageurs embarqués <strong>sous la carte Train</strong> devant l’équipe et marquez les points :
+            </p>
+            <div class="rb-score-strip">
+              <span><strong>Profil :</strong> 2→3 · 3→6 · 4→10 · 5→15 · 6→21 · 7+→28</span>
+              <span><strong>Express :</strong> 3→4 · 4→8 · 5→14</span>
+            </div>
+            <p style="margin-top:0.25rem;">
+              <strong>⚡ Correspondance Express :</strong> aussitôt après votre départ, chaque <em>autre quai</em> peut défausser au vol
+              <strong>1 voyageur compatible</strong> (même profil, ou même couleur pour Express ; <strong>2</strong> si Chef de Bord) pour
+              <strong>+2 pts</strong> et libérer 1 place !
+            </p>
+          </div>
+
+          <div class="rb-action-box">
+            <strong>C. ÉVACUER (Dernier recours)</strong>
+            <p>
+              Défaussez <strong>1 à 3 voyageurs</strong> de votre quai. Ajoutez <strong>+1 Mécontent</strong> et <strong>-1 pt</strong> par carte évacuée.
+              Si la limite du Service est dépassée → <strong>Défaite immédiate</strong>.
+            </p>
+          </div>
+
+          <h3>Étape 3 · Fin de tour (Jalons &amp; Sabliers)</h3>
+          <ol class="rb-steps">
+            <li>Si un <strong>Jalon</strong> est complété : appliquez sa récompense et rechargez les <em>Régulateurs</em>.</li>
+            <li>Pour chaque <strong>Crise active</strong> déjà en jeu avant ce tour, avancez son <strong>Sablier ⏱</strong> d’une case vers <code>💥</code>. Si <code>💥</code> est atteint, subissez la pénalité et défaussez la crise.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>5. Gérer les Événements Aléatoires sur table</h2>
+          <p>
+            Dans la version physique, aucun compteur fastidieux n’est nécessaire grâce aux <strong>Cartes « Alerte Aléa »</strong>.
+          </p>
+
+          <div class="rb-callout rb-callout-warn">
+            <strong>Système recommandé : Cartes « Alerte Aléa » dans la pioche</strong>
+            <ol class="rb-steps" style="margin-top:0.25rem;">
+              <li>Lorsque vous piochez pour remplir le Hall et révélez une carte <strong>⚠️ ALERTE ALÉA</strong>, mettez-la de côté et finissez de remplir le Hall avec la carte Voyageur suivante.</li>
+              <li>Tirez la 1ère carte du <strong>Paquet Aléas</strong> :
+                <ul>
+                  <li><strong>Dilemme (bleu/laiton) :</strong> discutez ensemble, choisissez Option A ou B, appliquez l’effet puis défaussez.</li>
+                  <li><strong>Crise active (rouge/orange) :</strong> posez-la sur un emplacement Aléa du plateau central et placez un <strong>Sablier ⏱</strong> sur son chiffre de départ (<code>4</code> ou <code>3</code>).</li>
+                </ul>
+              </li>
+              <li><strong>Max 2 Crises actives :</strong> si 2 Crises sont déjà en jeu et qu’une 3e est piochée, défaussez-la et piochez jusqu’à obtenir un Dilemme.</li>
+            </ol>
+          </div>
+
+          <h3>Résolution tactile des cas spéciaux</h3>
+          <ul>
+            <li><strong>Bagage Oublié (sans dé) :</strong> la couleur verrouillée est celle de la <strong>carte la plus à gauche du Hall</strong>. Posez le jeton <strong>🔒</strong> devant le Hall pour le rappeler.</li>
+            <li><strong>Sortie Scolaire Imprévue :</strong> prenez le 1er Étudiant de la défausse (ou piochez jusqu’au 1er Étudiant puis remélangez les écarts) et ajoutez-le au Hall (temporairement à 6 cartes).</li>
+            <li><strong>Double résolution :</strong> un seul départ de train peut résoudre 2 Crises simultanément si les deux conditions sont remplies !</li>
+          </ul>
+
+          <div class="rb-callout">
+            <strong>Variante « Horloge de Gare » (identique au jeu en ligne) :</strong>
+            Ne mettez pas les cartes Alerte dans la pioche. Posez un jeton sur la piste <code>4 - 3 - 2 - 1 - 🎲</code> du Plateau Gare Centrale (selon l’intervalle du Service) et avancez-le d’une case à la fin de chaque tour. Sur <code>🎲</code>, tirez un Aléa !
+          </div>
+
+          <h2>6. Les 4 Rôles de Chefs de Quai</h2>
+          <table class="rb-table">
+            <thead><tr><th>Rôle</th><th>Pouvoir spécial</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Régulateur</strong></td><td>Remplace gratuitement 1 à 2 cartes du Hall (rechargé à chaque Jalon).</td></tr>
+              <tr><td><strong>Agent d’Accueil</strong></td><td>Seniors accueillis : <strong>+2 pts</strong> et <strong>+2 cases</strong> sur le Buffet.</td></tr>
+              <tr><td><strong>Aiguilleur Express</strong></td><td>Intercités dès <strong>2 couleurs</strong> (3 pts) et <strong>+3 pts bonus</strong> par Express.</td></tr>
+              <tr><td><strong>Chef de Bord</strong></td><td>Vos départs offrent jusqu’à <strong>2 Correspondances</strong> par autre quai.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+      <footer class="rb-footer"><span>Gare &amp; Quai — Livret de Règles</span><span>Page 2 / 3</span></footer>
+    </article>
+
+    <!-- PAGE 3 : SERVICES PROGRESSIFS, SOLO, FIN DE PARTIE & GUIDE PRINT & PLAY -->
+    <article class="a4-sheet rulebook-page">
+      <div class="rb-page-head">
+        <span>GARE &amp; QUAI · RÈGLES DU JEU</span>
+        <span>SERVICES PROGRESSIFS, FIN DE PARTIE &amp; FAQ</span>
+      </div>
+
+      <h2>7. Campagne : Les 5 Services Progressifs</h2>
+      <table class="rb-table" style="margin-bottom:0.75rem;">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Cible (★★ / ★★★)</th>
+            <th>Max 😤</th>
+            <th>⚡</th>
+            <th>Alertes</th>
+            <th>3 Jalons progressifs &amp; Récompenses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>01. Matinée Calme</strong><br/>★☆☆☆☆</td>
+            <td><strong>35</strong> (46 / 58)</td>
+            <td>6</td>
+            <td>3</td>
+            <td>5 (doux)</td>
+            <td>1) 2 trains (+1 ⚡) · 2) 1 train de 4+ (+3 pts, -1 😤) · 3) 35 pts</td>
+          </tr>
+          <tr>
+            <td><strong>02. Heure de Pointe</strong><br/>★★☆☆☆</td>
+            <td><strong>50</strong> (62 / 76)</td>
+            <td>5</td>
+            <td>2</td>
+            <td>6</td>
+            <td>1) 1 Express (+1 ⚡) · 2) 1 Aléa résolu (+4 pts, -1 😤) · 3) 2 trains 4+ &amp; 50 pts</td>
+          </tr>
+          <tr>
+            <td><strong>03. Vacances</strong><br/>★★★☆☆</td>
+            <td><strong>65</strong> (78 / 92)</td>
+            <td>5</td>
+            <td>2</td>
+            <td>7</td>
+            <td>1) 1 Littoral &amp; 1 Alpin (+1 ⚡) · 2) 1 train 5+ (+5 pts, -1 😤) · 3) 2 Aléas &amp; 65 pts</td>
+          </tr>
+          <tr>
+            <td><strong>04. Tempête Hivernale</strong><br/>★★★★☆</td>
+            <td><strong>75</strong> (88 / 104)</td>
+            <td>4</td>
+            <td>2</td>
+            <td>7 (+Orage)</td>
+            <td>1) 1 Aléa résolu (+1 ⚡, +4 pts) · 2) 3 Correspondances (+4 pts, -1 😤) · 3) 3 Aléas &amp; 75 pts</td>
+          </tr>
+          <tr>
+            <td><strong>05. Défi Ultime</strong><br/>★★★★★</td>
+            <td><strong>90</strong> (105 / 122)</td>
+            <td>4</td>
+            <td>2</td>
+            <td>9 (+Avarie)</td>
+            <td>1) 4 destinations diff. (+1 ⚡, +5 pts) · 2) 2 trains 5+ (+6 pts, -1 😤) · 3) 3 Aléas &amp; 90 pts</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rb-two-col">
+        <section>
+          <h2>8. Fin de partie &amp; Décompte</h2>
+          <ul>
+            <li><strong>Victoire anticipée :</strong> dès que les 3 Jalons et le Score cible sont atteints, vous pouvez clore la partie en victoire (ou continuer pour viser les ★★★ !).</li>
+            <li><strong>Dernier Départ :</strong> déclenché quand la pioche Voyageurs ne peut plus recompléter le Hall OU quand il reste <strong>2 cartes Trains ou moins</strong> au total sur les 5 voies.</li>
+            <li><strong>Tour final :</strong> chaque quai joue <strong>1 dernier tour</strong> où il peut uniquement <em>Expédier un Train</em> (Correspondances autorisées) ou <em>Passer</em>. Les Crises n’expirent plus.</li>
+            <li><strong>Bonus Quai Vide :</strong> ajoutez <strong>+4 pts</strong> pour chaque quai contenant 0 carte à la fin !</li>
+            <li><strong>Vérification finale :</strong> Score ≥ Cible + 3 Jalons validés + Mécontents ≤ Max → <strong>Victoire !</strong></li>
+          </ul>
+
+          <h2>9. Mode Solo (Quai Nord &amp; Quai Sud)</h2>
+          <p>
+            Vous contrôlez deux quais indépendants en alternant un tour sur <strong>Quai Nord</strong>, puis un tour sur <strong>Quai Sud</strong>
+            (posez le jeton <em>Chef de Gare</em> devant le quai actif pour ne pas vous tromper).
+            Quand Quai Nord expédie un train, Quai Sud peut faire une <strong>Correspondance Express (+2 pts)</strong> — et inversement !
+            Les Transferts de Quai (-1 ⚡) fonctionnent librement entre vos deux quais.
+          </p>
+        </section>
+
+        <section>
+          <h2>10. FAQ &amp; Cas particuliers</h2>
+          <ul>
+            <li><strong>Puis-je accueillir une couleur composée uniquement de Seniors avec un quai plein ?</strong> Oui ! Les Seniors vont directement au Buffet.</li>
+            <li><strong>Plus de cartes Aléas ?</strong> Remélangez les Dilemmes défaussés (puis les Crises résolues) pour reformer le paquet.</li>
+            <li><strong>Un Jalon est validé, est-ce rétroactif ?</strong> Oui, les 3 Jalons progressent librement pendant la partie (les cartes Trains avec leurs voyageurs dessous rendent le suivi immédiat).</li>
+            <li><strong>Où vont les cartes évacuées ?</strong> Dans la défausse Voyageurs (on ne les remélange jamais).</li>
+          </ul>
+
+          <h2>11. Guide d’impression Print &amp; Play</h2>
+          <div class="rb-callout">
+            <ul style="margin:0;padding-left:1.1rem;">
+              <li>Imprimez à <strong>échelle 100 % (Taille réelle)</strong> sur format <strong>A4 Portrait</strong>.</li>
+              <li>Papier conseillé : <strong>200–250 g/m²</strong>, ou papier 80 g glissé dans des protège-cartes <code>63 × 88 mm</code> avec une carte rigide en fond.</li>
+              <li>Pour les <strong>dos de cartes</strong> (optionnel), imprimez en recto-verso <em>retournement bord long</em>, ou utilisez des protège-cartes opaques de 3 couleurs (Voyageurs+Alertes / Trains / Aléas).</li>
+              <li>Découpez le long des traits gris et collez la planche de jetons sur du carton fin (boîte de céréales) avant découpe.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+      <footer class="rb-footer"><span>Gare &amp; Quai — Livret de Règles · Version en ligne : kwouffe.github.io/gare-et-quai</span><span>Page 3 / 3</span></footer>
+    </article>
+  </main>
+
+  <script>
+    document.getElementById('btn-print-now')?.addEventListener('click', () => window.print());
+    document.getElementById('toggle-ink-saver')?.addEventListener('change', (e) => {
+      document.body.classList.toggle('ink-saver', e.target.checked);
+    });
+  </script>
+</body>
+</html>

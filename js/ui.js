@@ -188,6 +188,7 @@ function renderLobby() {
               ? `<button id="btn-resume-game" class="btn btn-brass">▶ Reprendre la partie en cours</button>`
               : ''
           }
+          <a href="./print.html" class="btn btn-brass" style="text-decoration:none;">🖨️ Imprimer les cartes (Print &amp; Play)</a>
           <button id="btn-open-rules" class="btn btn-ghost">📖 Livret de règles &amp; version cartes</button>
           <button id="btn-toggle-sound-lobby" class="btn btn-ghost">
             ${settings.sound ? '🔊 Son activé' : '🔇 Son coupé'}
@@ -1677,27 +1678,33 @@ function renderRulesModal() {
           `
               : `
             <div>
-              <h3>Jouer à « Gare &amp; Quai » en vrai jeu de cartes sur table</h3>
+              <h3>Jouer à « Gare &amp; Quai » avec de vraies cartes (Kit Print &amp; Play A4)</h3>
               <p style="margin:0.2rem 0 0;">
-                Le jeu a été conçu comme un véritable jeu de société 100 % cartes (format poche / boîte carrée façon Saashi &amp; Saashi), jouable de <strong>1 à 4 joueurs</strong> en 15–20 minutes :
+                Toutes les cartes sont au format standard <strong>63 × 88 mm</strong> (9 cartes par page A4) et prêtes à imprimer avec plateaux, jetons et livret complet :
               </p>
-              <table class="rules-table" style="margin-top:0.5rem;">
+              <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin:0.65rem 0;">
+                <a href="./print.html" class="btn btn-brass btn-sm" style="text-decoration:none;">🖨️ Ouvrir les planches A4 (Cartes &amp; Plateaux)</a>
+                <a href="./rules.html" class="btn btn-primary btn-sm" style="text-decoration:none;">📖 Ouvrir le Livret de Règles A4 (3 pages)</a>
+              </div>
+              <table class="rules-table" style="margin-top:0.4rem;">
                 <thead>
                   <tr><th>Paquet</th><th>Quantité</th><th>Contenu</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>Cartes Voyageurs</strong></td><td>90 cartes</td><td>5 couleurs × 4 profils (×4 ex. = 80) + 10 Seniors Flâneurs (2 par couleur).</td></tr>
-                  <tr><td><strong>Cartes Trains / Destinations</strong></td><td>21 cartes</td><td>4 Métropole, 4 Campus, 4 Littoral, 4 Alpin (barème rotatif 2→7+ sur les 4 bords) + 5 Intercités Express.</td></tr>
-                  <tr><td><strong>Cartes Aléas</strong></td><td>14 cartes</td><td>8 Crises actives à compte à rebours + 6 Dilemmes coopératifs.</td></tr>
-                  <tr><td><strong>Cartes Services &amp; Rôles</strong></td><td>9 cartes</td><td>5 Services progressifs (recto/verso) + 4 cartes Rôles asymétriques.</td></tr>
-                  <tr><td><strong>Jetons</strong></td><td>12 jetons</td><td>6 Jetons Entraide ⚡ + 6 marqueurs Compte à rebours / Mécontents (ou dés).</td></tr>
+                  <tr><td><strong>Cartes Voyageurs</strong></td><td>90 cartes</td><td>5 couleurs × 4 profils (×4 ex., repère <code>3–4J</code> sur la 4e copie) + 10 Seniors Flâneurs.</td></tr>
+                  <tr><td><strong>Cartes « Alerte Aléa »</strong></td><td>9 cartes</td><td>Même dos que les Voyageurs : mélangées par tranches dans la pioche pour déclencher les Aléas sans compteur !</td></tr>
+                  <tr><td><strong>Cartes Trains / Destinations</strong></td><td>21 cartes</td><td>4 Métropole, 4 Campus, 4 Littoral, 4 Alpin + 5 Intercités Express.</td></tr>
+                  <tr><td><strong>Cartes Aléas</strong></td><td>14 cartes</td><td>8 Crises actives (piste Sablier <code>4→3→2→1→💥</code> imprimée) + 6 Dilemmes coopératifs.</td></tr>
+                  <tr><td><strong>Services, Rôles &amp; Aides</strong></td><td>13 cartes</td><td>5 Services progressifs + 4 Rôles asymétriques + 4 Aides de jeu.</td></tr>
+                  <tr><td><strong>Plateaux &amp; Jetons</strong></td><td>5 + 28</td><td>1 Plateau Gare Centrale + 4 Quais 5×2 + 28 jetons à découper.</td></tr>
                 </tbody>
               </table>
             </div>
             <div>
-              <h3>Mode Solo sur table</h3>
+              <h3>Gestion des événements aléatoires sur table</h3>
               <p style="margin:0.2rem 0 0;">
-                Installez deux zones 5×2 côte à côte (<em>Quai Nord</em> et <em>Quai Sud</em>) avec 2 cartes Rôles différentes. Alternez un tour sur chaque quai : vous profitez ainsi pleinement de la mécanique de Correspondance Express et de Transfert entre vos deux quais !
+                Divisez la pioche Voyageurs en 5 à 9 paquets égaux (selon le Service) et mélangez 1 carte <strong>Alerte Aléa</strong> dans chacun.
+                Dès qu’elle apparaît en remplissant le Hall, piochez 1 carte Aléa ! Chaque Crise possède sa propre piste <code>4–3–2–1–💥</code> pour avancer son Sablier d’un geste à chaque fin de tour.
               </p>
             </div>
           `

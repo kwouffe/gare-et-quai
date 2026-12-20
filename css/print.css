@@ -1,0 +1,1164 @@
+/* ==========================================================================
+   Gare & Quai — Feuille de styles Print & Play A4 (Cartes 63x88mm + Plateaux + Livret)
+   Conçue pour une impression A4 Portrait à 100% (taille réelle).
+   ========================================================================== */
+
+:root {
+  --ink: #1f2429;
+  --ink-muted: #525962;
+  --slate: #232931;
+  --brass: #d69d33;
+  --brass-light: #f3d284;
+  --paper-cream: #faf6ed;
+  --paper-warm: #f1eadb;
+
+  --c-coral: #d95d4e;
+  --c-coral-tint: #fbeae7;
+  --c-azure: #3378a8;
+  --c-azure-tint: #e6f1f8;
+  --c-sage: #468a66;
+  --c-sage-tint: #e7f3ec;
+  --c-amber: #d69422;
+  --c-amber-tint: #fbf3df;
+  --c-plum: #8a5a8e;
+  --c-plum-tint: #f3eaf4;
+
+  --ok: #2e7d54;
+  --warn: #c46a1a;
+  --danger: #b8372c;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: #d8d1c2;
+}
+
+/* Mode Éco-Encre : fond blanc pur pour économiser l'encre sur papier épais */
+body.ink-saver .a4-sheet,
+body.ink-saver .pnp-card,
+body.ink-saver .pnp-card-body,
+body.ink-saver .board-box,
+body.ink-saver .platform-mat,
+body.ink-saver .rb-callout,
+body.ink-saver .rb-action-box,
+body.ink-saver .rb-diagram {
+  background: #ffffff !important;
+}
+
+/* ==========================================================================
+   BARRE D'OUTILS ÉCRAN (MASQUÉE À L'IMPRESSION)
+   ========================================================================== */
+
+.pnp-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--slate);
+  color: #faf7f0;
+  border-bottom: 3px solid var(--brass);
+  padding: 0.75rem 1.15rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.pnp-toolbar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.pnp-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.pnp-brand strong {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--brass-light);
+}
+
+.pnp-brand span {
+  font-size: 0.78rem;
+  opacity: 0.8;
+}
+
+.pnp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.pnp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  border: 2px solid #faf7f0;
+  border-radius: 7px;
+  padding: 0.42rem 0.82rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: transparent;
+  color: #faf7f0;
+  cursor: pointer;
+}
+
+.pnp-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.pnp-btn-primary {
+  background: var(--brass);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.pnp-btn-primary:hover {
+  background: var(--brass-light);
+}
+
+.pnp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.36rem 0.65rem;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.pnp-filter-bar {
+  max-width: 1220px;
+  margin: 0.6rem auto 0;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  font-size: 0.8rem;
+}
+
+.pnp-filter-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.pnp-summary-pill {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  background: rgba(214, 157, 51, 0.22);
+  color: var(--brass-light);
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+}
+
+/* ==========================================================================
+   FEUILLES A4 (210mm x 297mm)
+   ========================================================================== */
+
+.pnp-pages-wrap {
+  padding: 1.5rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.a4-sheet {
+  width: 210mm;
+  height: 297mm;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  padding: 9mm 10mm 8mm;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+
+.a4-sheet:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.a4-sheet.hidden-sheet {
+  display: none !important;
+}
+
+.sheet-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  color: #666;
+  margin-bottom: 3mm;
+  border-bottom: 0.4mm solid #ddd;
+  padding-bottom: 1.2mm;
+}
+
+/* ==========================================================================
+   GRILLE DE CARTES 3x3 (FORMAT STANDARD POKER 63mm x 88mm)
+   3 x 63 = 189mm (tient dans 190mm utiles)
+   3 x 88 = 264mm (tient dans 280mm utiles)
+   ========================================================================== */
+
+.cards-grid-3x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 63mm);
+  grid-template-rows: repeat(3, 88mm);
+  justify-content: center;
+  align-content: center;
+  gap: 0;
+  margin: auto 0;
+}
+
+.pnp-card {
+  width: 63mm;
+  height: 88mm;
+  border: 0.25mm dashed #9a9a9a; /* Repère de coupe exact */
+  background: var(--paper-cream);
+  padding: 2.6mm;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Traits de coupe d'angle */
+.pnp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 0.15mm solid rgba(0, 0, 0, 0.08);
+}
+
+.pnp-card-inner {
+  flex: 1;
+  border: 0.55mm solid var(--ink);
+  border-radius: 3mm;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-cream);
+  position: relative;
+}
+
+/* --- CARTE VOYAGEUR --- */
+.pnp-passenger .pnp-band {
+  background: var(--card-accent);
+  color: #ffffff;
+  padding: 2.2mm 3mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 8.5pt;
+  font-weight: 700;
+  border-bottom: 0.45mm dashed rgba(255, 255, 255, 0.6);
+}
+
+.pnp-passenger .pnp-card-body {
+  flex: 1;
+  background: var(--card-tint);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5mm;
+  gap: 1.5mm;
+  text-align: center;
+}
+
+.pnp-passenger .card-illus {
+  width: 31mm;
+  height: 31mm;
+}
+
+.pnp-passenger-type {
+  font-family: var(--font-display);
+  font-size: 13pt;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pnp-passenger-sub {
+  font-size: 7.2pt;
+  color: var(--ink-muted);
+}
+
+.pnp-senior-pill {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  font-weight: 700;
+  background: var(--slate);
+  color: var(--brass-light);
+  padding: 0.9mm 2.4mm;
+  border-radius: 1.5mm;
+  margin-top: 0.8mm;
+}
+
+.pnp-card-foot {
+  background: #ffffff;
+  border-top: 0.35mm solid rgba(31, 36, 41, 0.16);
+  padding: 1.2mm 2.4mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 6.5pt;
+  color: var(--ink-muted);
+}
+
+.badge-34p {
+  background: var(--slate);
+  color: #fff;
+  padding: 0.3mm 1.3mm;
+  border-radius: 1mm;
+  font-weight: 700;
+}
+
+/* Couleurs billets */
+.pnp-card[data-color='coral'] { --card-accent: var(--c-coral); --card-tint: var(--c-coral-tint); }
+.pnp-card[data-color='azure'] { --card-accent: var(--c-azure); --card-tint: var(--c-azure-tint); }
+.pnp-card[data-color='sage']  { --card-accent: var(--c-sage);  --card-tint: var(--c-sage-tint); }
+.pnp-card[data-color='amber'] { --card-accent: var(--c-amber); --card-tint: var(--c-amber-tint); }
+.pnp-card[data-color='plum']  { --card-accent: var(--c-plum);  --card-tint: var(--c-plum-tint); }
+
+/* --- CARTE ALERTE ALÉA (MÉLANGÉE DANS LA PIOCHE VOYAGEURS) --- */
+.pnp-alert-trigger .pnp-card-inner {
+  background: #232931;
+  color: #faf7f0;
+  border-color: var(--danger);
+}
+
+.pnp-alert-top {
+  background: var(--danger);
+  color: #fff;
+  text-align: center;
+  padding: 2mm;
+  font-family: var(--font-mono);
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.pnp-alert-body {
+  flex: 1;
+  padding: 3.5mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2.2mm;
+}
+
+.pnp-alert-badge {
+  font-size: 24pt;
+  line-height: 1;
+}
+
+.pnp-alert-title {
+  font-family: var(--font-display);
+  font-size: 13pt;
+  color: var(--brass-light);
+}
+
+.pnp-alert-steps {
+  font-size: 7.4pt;
+  line-height: 1.4;
+  color: rgba(250, 247, 240, 0.9);
+  margin: 0;
+  padding-left: 3.8mm;
+  text-align: left;
+}
+
+/* --- CARTE TRAIN / DESTINATION --- */
+.pnp-dest-head {
+  color: #ffffff;
+  padding: 2mm 2.8mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  font-weight: 700;
+}
+
+.pnp-dest-body {
+  flex: 1;
+  padding: 2.5mm 3mm;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.pnp-dest-body .dest-illus {
+  width: 34mm;
+  height: 24mm;
+}
+
+.pnp-dest-title {
+  font-family: var(--font-display);
+  font-size: 12.5pt;
+  font-weight: 700;
+}
+
+.pnp-dest-req {
+  font-size: 7.4pt;
+  color: var(--ink-muted);
+}
+
+.pnp-ladder-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2mm;
+}
+
+.pnp-ladder-cell {
+  border: 0.35mm solid rgba(31, 36, 41, 0.3);
+  border-radius: 1.2mm;
+  padding: 0.9mm 0.5mm;
+  background: var(--paper-warm);
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  font-weight: 700;
+}
+
+/* --- CARTE ALÉA (CRISE & DILEMME) --- */
+.pnp-event-head {
+  padding: 1.8mm 2.6mm;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  font-weight: 700;
+}
+
+.pnp-event-head.crisis { background: var(--danger); }
+.pnp-event-head.dilemma { background: var(--c-azure); }
+
+.pnp-event-body {
+  flex: 1;
+  padding: 2.2mm 2.8mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4mm;
+}
+
+.pnp-event-title-row {
+  display: flex;
+  align-items: center;
+  gap: 1.8mm;
+}
+
+.pnp-event-title-row .ev-svg {
+  width: 7mm;
+  height: 7mm;
+  flex-shrink: 0;
+}
+
+.pnp-event-title {
+  font-family: var(--font-display);
+  font-size: 9.8pt;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pnp-event-flavor {
+  font-size: 6.7pt;
+  color: var(--ink-muted);
+  font-style: italic;
+  line-height: 1.28;
+}
+
+.pnp-event-box {
+  border: 0.3mm solid rgba(31, 36, 41, 0.25);
+  border-radius: 1.5mm;
+  padding: 1.3mm 1.8mm;
+  font-size: 6.8pt;
+  line-height: 1.3;
+  background: #ffffff;
+}
+
+.pnp-event-box.resolve {
+  border-color: var(--ok);
+  background: #eaf6ef;
+}
+
+.pnp-countdown-track {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1mm;
+}
+
+.pnp-cd-cell {
+  border: 0.35mm solid var(--ink);
+  border-radius: 1.2mm;
+  text-align: center;
+  padding: 1mm 0;
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  font-weight: 700;
+  background: #fff;
+}
+
+.pnp-cd-cell.start {
+  background: var(--brass-light);
+}
+
+.pnp-cd-cell.boom {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* --- CARTES RÔLES, SERVICES & AIDES --- */
+.pnp-info-head {
+  background: var(--slate);
+  color: var(--brass-light);
+  padding: 2mm 2.8mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  font-weight: 700;
+}
+
+.pnp-info-body {
+  flex: 1;
+  padding: 2.5mm 2.8mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6mm;
+  font-size: 7pt;
+  line-height: 1.32;
+}
+
+.pnp-info-title {
+  font-family: var(--font-display);
+  font-size: 11pt;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pnp-service-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1mm;
+  font-family: var(--font-mono);
+  font-size: 6.4pt;
+}
+
+.pnp-service-specs span {
+  background: var(--paper-warm);
+  border: 0.25mm solid rgba(31, 36, 41, 0.25);
+  border-radius: 1mm;
+  padding: 0.5mm 1.3mm;
+}
+
+.pnp-milestones-mini {
+  margin: 0;
+  padding-left: 3.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+  font-size: 6.7pt;
+}
+
+/* --- DOS DE CARTES (RECTO-VERSO) --- */
+.pnp-back-inner {
+  flex: 1;
+  border-radius: 3mm;
+  border: 0.7mm solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4mm;
+  gap: 2mm;
+}
+
+.pnp-back-passenger {
+  background: repeating-linear-gradient(
+    45deg,
+    #232931 0 3mm,
+    #2b333d 3mm 6mm
+  );
+  color: var(--brass-light);
+}
+
+.pnp-back-train {
+  background: repeating-linear-gradient(
+    -45deg,
+    #2f4858 0 3mm,
+    #385568 3mm 6mm
+  );
+  color: #faf7f0;
+}
+
+.pnp-back-event {
+  background: repeating-linear-gradient(
+    45deg,
+    #7d241b 0 3mm,
+    #932d22 3mm 6mm
+  );
+  color: var(--brass-light);
+}
+
+.pnp-back-emblem {
+  border: 0.6mm solid currentColor;
+  border-radius: 2.5mm;
+  padding: 3.5mm 4mm;
+  background: rgba(18, 22, 26, 0.65);
+}
+
+.pnp-back-emblem strong {
+  font-family: var(--font-display);
+  font-size: 11.5pt;
+  display: block;
+}
+
+.pnp-back-emblem span {
+  font-family: var(--font-mono);
+  font-size: 6.8pt;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   PLATEAU GARE CENTRALE, PLATEAUX QUAIS & PLANCHE DE JETONS
+   ========================================================================== */
+
+.central-board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5mm;
+}
+
+.cb-banner {
+  background: var(--slate);
+  color: #faf7f0;
+  border-radius: 3mm;
+  padding: 3mm 4.5mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 0.6mm solid var(--ink);
+}
+
+.cb-banner h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16pt;
+  color: var(--brass-light);
+}
+
+.cb-banner span {
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+}
+
+.board-box {
+  background: var(--paper-cream);
+  border: 0.55mm solid var(--ink);
+  border-radius: 3mm;
+  padding: 2.8mm 3.5mm;
+}
+
+.board-box-title {
+  font-family: var(--font-display);
+  font-size: 10pt;
+  font-weight: 700;
+  margin-bottom: 2mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.board-box-sub {
+  font-family: var(--font-sans);
+  font-size: 7pt;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.hall-slots-print {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2.2mm;
+}
+
+.hall-slot-print {
+  height: 44mm;
+  border: 0.45mm dashed rgba(31, 36, 41, 0.45);
+  border-radius: 2.5mm;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  color: var(--ink-muted);
+  padding: 1.5mm;
+}
+
+.cb-mid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5mm;
+}
+
+.track-cells {
+  display: grid;
+  gap: 1.2mm;
+}
+
+.track-cell {
+  border: 0.4mm solid var(--ink);
+  border-radius: 1.5mm;
+  background: #ffffff;
+  text-align: center;
+  padding: 2mm 0.5mm;
+  font-family: var(--font-mono);
+  font-size: 8.5pt;
+  font-weight: 700;
+}
+
+.track-cell.accent { background: var(--brass-light); }
+.track-cell.danger { background: #fce2df; color: var(--danger); border-color: var(--danger); }
+
+.crisis-zones-print {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+}
+
+.crisis-slot-print {
+  height: 52mm;
+  border: 0.5mm dashed var(--warn);
+  border-radius: 2.5mm;
+  background: #fff9ef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3mm;
+  font-size: 8pt;
+  color: var(--warn);
+}
+
+.score-tracks-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2mm;
+}
+
+/* Plateaux Quais Personnels (2 par page A4 Portrait) */
+.platforms-sheet-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5mm;
+}
+
+.platform-mat {
+  height: 132mm;
+  border: 0.7mm solid var(--ink);
+  border-radius: 3.5mm;
+  background: var(--paper-cream);
+  padding: 3.5mm 4mm;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5mm;
+}
+
+.pm-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.1mm solid var(--brass);
+  padding-bottom: 1.8mm;
+}
+
+.pm-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 13.5pt;
+}
+
+.pm-head span {
+  font-family: var(--font-mono);
+  font-size: 7.5pt;
+  color: var(--ink-muted);
+}
+
+.pm-grid-5x2 {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 2.2mm;
+}
+
+.pm-slot {
+  border: 0.4mm dashed rgba(31, 36, 41, 0.42);
+  border-radius: 2mm;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9pt;
+  color: rgba(31, 36, 41, 0.38);
+}
+
+.pm-slot.cap-warn {
+  border-color: rgba(184, 55, 44, 0.45);
+  background: #fff7f6;
+}
+
+.pm-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7pt;
+  color: var(--ink-muted);
+}
+
+/* Planche de Jetons */
+.tokens-section-title {
+  font-family: var(--font-display);
+  font-size: 10pt;
+  margin: 2.5mm 0 1.8mm;
+}
+
+.tokens-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3mm;
+}
+
+.token-chip {
+  width: 24mm;
+  height: 24mm;
+  border-radius: 50%;
+  border: 0.55mm dashed #666;
+  padding: 1.2mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.token-chip-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 0.55mm solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.token-chip.rect {
+  width: 34mm;
+  height: 22mm;
+  border-radius: 3mm;
+}
+
+.token-chip.rect .token-chip-inner {
+  border-radius: 2.5mm;
+}
+
+.tok-entraide { background: var(--brass-light); color: var(--ink); }
+.tok-angry { background: #fce2df; color: var(--danger); }
+.tok-timer { background: var(--slate); color: var(--brass-light); }
+.tok-score { background: var(--c-azure-tint); color: #164263; }
+.tok-lock { background: #fff3c4; color: var(--ink); }
+.tok-chief { background: var(--slate); color: #fff; }
+.tok-reg { background: #e7f3ec; color: #1b4b32; }
+
+/* ==========================================================================
+   LIVRET DE RÈGLES A4 (rules.html)
+   ========================================================================== */
+
+.rulebook-page {
+  padding: 11mm 12mm 9mm;
+  font-size: 8.6pt;
+  line-height: 1.42;
+}
+
+.rb-cover-banner {
+  background: var(--slate);
+  color: #faf7f0;
+  border: 0.6mm solid var(--ink);
+  border-radius: 3mm;
+  padding: 4.5mm 5.5mm;
+  margin-bottom: 4.5mm;
+  position: relative;
+  overflow: hidden;
+}
+
+.rb-cover-banner::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1.6mm;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c-coral) 0 12mm,
+    var(--c-azure) 12mm 24mm,
+    var(--c-sage) 24mm 36mm,
+    var(--c-amber) 36mm 48mm,
+    var(--c-plum) 48mm 60mm
+  );
+}
+
+.rb-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  letter-spacing: 0.12em;
+  color: var(--brass-light);
+}
+
+.rb-cover-banner h1 {
+  margin: 1mm 0 1.2mm;
+  font-family: var(--font-display);
+  font-size: 22pt;
+  line-height: 1;
+}
+
+.rb-lead {
+  margin: 0;
+  font-size: 8.5pt;
+  color: rgba(250, 247, 240, 0.9);
+}
+
+.rb-page-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  color: var(--ink-muted);
+  border-bottom: 0.5mm solid var(--ink);
+  padding-bottom: 1.5mm;
+  margin-bottom: 4mm;
+}
+
+.rb-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5.5mm;
+  flex: 1;
+}
+
+.rulebook-page h2 {
+  font-family: var(--font-display);
+  font-size: 11.5pt;
+  margin: 3mm 0 1.5mm;
+  color: var(--slate);
+  border-bottom: 0.45mm solid var(--brass);
+  padding-bottom: 0.8mm;
+}
+
+.rulebook-page h2:first-child {
+  margin-top: 0;
+}
+
+.rulebook-page h3 {
+  font-family: var(--font-display);
+  font-size: 9.4pt;
+  margin: 2.4mm 0 1mm;
+}
+
+.rulebook-page p {
+  margin: 0 0 1.8mm;
+}
+
+.rulebook-page ul,
+.rulebook-page ol {
+  margin: 0 0 2mm;
+  padding-left: 4.5mm;
+}
+
+.rulebook-page li {
+  margin-bottom: 0.9mm;
+}
+
+.rb-callout {
+  background: var(--paper-cream);
+  border: 0.45mm solid var(--ink);
+  border-left: 1.5mm solid var(--brass);
+  border-radius: 2mm;
+  padding: 2.2mm 2.8mm;
+  margin: 2mm 0;
+  font-size: 8pt;
+}
+
+.rb-callout-warn {
+  border-left-color: var(--danger);
+  background: #fff6f4;
+}
+
+.rb-action-box {
+  background: var(--paper-cream);
+  border: 0.35mm solid rgba(31, 36, 41, 0.3);
+  border-radius: 2mm;
+  padding: 2mm 2.5mm;
+  margin-bottom: 2mm;
+  font-size: 8pt;
+}
+
+.rb-score-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5mm;
+  font-family: var(--font-mono);
+  font-size: 7.3pt;
+  background: #ffffff;
+  border: 0.3mm solid rgba(31, 36, 41, 0.2);
+  border-radius: 1.2mm;
+  padding: 1.2mm 1.8mm;
+  margin-top: 1mm;
+}
+
+.rb-note {
+  font-size: 7.8pt;
+  color: var(--ink-muted);
+}
+
+.rb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.6pt;
+  margin-bottom: 2mm;
+}
+
+.rb-table th,
+.rb-table td {
+  border: 0.3mm solid rgba(31, 36, 41, 0.3);
+  padding: 1.2mm 1.6mm;
+  text-align: left;
+  vertical-align: top;
+}
+
+.rb-table th {
+  background: var(--paper-warm);
+  font-weight: 700;
+}
+
+.rb-diagram {
+  background: var(--paper-cream);
+  border: 0.4mm dashed var(--ink);
+  border-radius: 2mm;
+  padding: 2.5mm;
+  margin-top: 2mm;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 6.7pt;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4mm;
+}
+
+.rb-diag-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 7.5pt;
+  margin-bottom: 0.5mm;
+}
+
+.rb-diag-mid {
+  background: #fff;
+  border: 0.3mm solid var(--ink);
+  padding: 1.2mm;
+  border-radius: 1.2mm;
+}
+
+.rb-footer {
+  margin-top: auto;
+  padding-top: 2mm;
+  border-top: 0.35mm solid rgba(31, 36, 41, 0.25);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 7pt;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   MEDIA PRINT — SUPPRESSION TOTALE DU CHROME ÉCRAN
+   ========================================================================== */
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .pnp-pages-wrap {
+    padding: 0 !important;
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  .a4-sheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+}
