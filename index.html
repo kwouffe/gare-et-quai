@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gare &amp; Quai — Jeu de cartes coopératif de gestion de gare</title>
+  <meta
+    name="description"
+    content="Gare & Quai : jeu de cartes coopératif et solo de gestion de gare et de voyageurs, inspiré de Bus & Stop (Saashi & Saashi), avec objectifs progressifs et événements aléatoires."
+  />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- Rendu dynamique par js/ui.js -->
+    <noscript>
+      <div class="noscript-box">
+        <h1>Gare &amp; Quai</h1>
+        <p>Activez JavaScript pour jouer à Gare &amp; Quai en ligne.</p>
+      </div>
+    </noscript>
+  </div>
+
+  <!-- Conteneur de notifications toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Conteneur de modales -->
+  <div id="modal-root" class="modal-root" aria-live="polite"></div>
+
+  <script type="module" src="./js/ui.js"></script>
+</body>
+</html>
